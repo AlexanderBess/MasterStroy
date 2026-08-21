@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { advantages } from '../data/advantages';
+---
+
+<section class="py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div data-reveal class="text-center">
+      <h2 class="section-title">Почему выбирают нас</h2>
+      <p class="section-subtitle mx-auto">Работаем честно и предсказуемо — как для себя.</p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {advantages.map((advantage, index) => (
+        <div
+          class="flex flex-col items-center rounded-2xl border border-white/5 bg-white/[0.02] p-6 text-center transition-colors hover:border-accent/30"
+          data-reveal
+          data-reveal-delay={index * 100}
+        >
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-accent/15 text-accent">
+            <Icon name={advantage.icon} class="h-7 w-7" />
+          </div>
+          <h3 class="mt-4 font-bold text-white">{advantage.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{advantage.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

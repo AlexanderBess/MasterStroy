@@ -1,0 +1,17 @@
+---
+import Lightbox from './vue/Lightbox.vue';
+import { portfolio } from '../data/portfolio';
+---
+
+<section id="portfolio" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div data-reveal>
+      <h2 class="section-title">Портфолио</h2>
+      <p class="section-subtitle">Несколько объектов, которые мы реализовали за последнее время.</p>
+    </div>
+
+    <div class="mt-12">
+      <Lightbox client:visible items={portfolio} />
+    </div>
+  </div>
+</section>

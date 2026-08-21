@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    @apply bg-bg text-white font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* Элементы со scroll-reveal стартуют скрытыми, JS/Vue добавляет .is-visible */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    will-change: opacity, transform;
+  }
+
+  [data-reveal='left'] {
+    transform: translateX(-40px);
+  }
+
+  [data-reveal='right'] {
+    transform: translateX(40px);
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight text-white;
+  }
+
+  .section-subtitle {
+    @apply mt-3 text-muted text-base sm:text-lg max-w-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 font-semibold text-bg
+      transition-all duration-300 hover:bg-accent-hover hover:shadow-accent hover:-translate-y-0.5
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-6 py-3 font-semibold text-white
+      backdrop-blur transition-all duration-300 hover:border-accent/60 hover:bg-white/10 hover:-translate-y-0.5
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+  }
+
+  .card {
+    @apply rounded-2xl border border-white/5 bg-card p-6 shadow-card transition-all duration-300;
+  }
+}
+
+/* Уважаем пользователей, которые отключили анимации в системе */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import ContactForm from './vue/ContactForm.vue';
+import { site } from '../data/site';
+---
+
+<section id="contacts" class="py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-reveal="left">
+        <h2 class="section-title">Получить смету</h2>
+        <p class="section-subtitle">
+          Оставьте заявку — перезвоним в течение 15 минут в рабочее время и согласуем бесплатный выезд на замер.
+        </p>
+
+        <div class="mt-8 space-y-4">
+          <a href={site.phoneHref} class="flex items-center gap-3 text-white transition-colors hover:text-accent">
+            <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/15 text-accent">
+              <Icon name="phone" class="h-5 w-5" />
+            </span>
+            {site.phone}
+          </a>
+          <a href={`mailto:${site.email}`} class="flex items-center gap-3 text-white transition-colors hover:text-accent">
+            <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/15 text-accent">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m3.5 6.5 8.5 7 8.5-7" />
+              </svg>
+            </span>
+            {site.email}
+          </a>
+          <div class="flex items-center gap-3 text-white">
+            <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/15 text-accent">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+            </span>
+            {site.address}
+          </div>
+        </div>
+
+        <div class="mt-8 flex items-center gap-4">
+          <a
+            href={site.vk}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Мы во ВКонтакте"
+            class="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 text-muted transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            <Icon name="vk" class="h-5 w-5" />
+          </a>
+          <a
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Написать в WhatsApp"
+            class="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 text-muted transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            <Icon name="whatsapp" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+
+      <div class="card" data-reveal="right">
+        <ContactForm client:load />
+      </div>
+    </div>
+  </div>
+</section>

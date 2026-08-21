@@ -1,0 +1,43 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="top" class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+  <!-- декоративный индустриальный фон -->
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black,transparent)]"></div>
+  </div>
+
+  <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+    <p
+      class="opacity-0 mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent motion-safe:animate-fade-in-up"
+      style="animation-delay: 0.05s"
+    >
+      {site.founder} · {site.experienceYears}+ лет опыта · {site.city}
+    </p>
+
+    <h1
+      class="opacity-0 text-4xl font-extrabold leading-tight tracking-tight text-white motion-safe:animate-fade-in-up sm:text-5xl lg:text-6xl"
+      style="animation-delay: 0.15s"
+    >
+      {site.name} — {site.experienceYears} лет строим с душой
+    </h1>
+
+    <p
+      class="opacity-0 mx-auto mt-6 max-w-2xl text-lg text-muted motion-safe:animate-fade-in-up sm:text-xl"
+      style="animation-delay: 0.3s"
+    >
+      Электромонтаж, сантехника, пожарная безопасность и отделка «под ключ» —
+      выполняем своей бригадой, с договором и гарантией 1 год.
+    </p>
+
+    <div
+      class="opacity-0 mt-10 flex flex-col items-center justify-center gap-4 motion-safe:animate-fade-in-up sm:flex-row"
+      style="animation-delay: 0.45s"
+    >
+      <a href="#contacts" class="btn-primary w-full sm:w-auto">Получить смету</a>
+      <a href="#portfolio" class="btn-secondary w-full sm:w-auto">Смотреть портфолио</a>
+    </div>
+  </div>
+</section>

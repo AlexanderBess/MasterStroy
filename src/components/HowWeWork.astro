@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { steps } from '../data/steps';
+---
+
+<section class="py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div data-reveal class="text-center">
+      <h2 class="section-title">Как мы работаем</h2>
+      <p class="section-subtitle mx-auto">Прозрачный процесс в три шага — без сюрпризов и скрытых доплат.</p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
+      {steps.map((step, index) => (
+        <div
+          class="relative flex flex-col items-center text-center sm:items-start sm:text-left"
+          data-reveal={index % 2 === 0 ? 'left' : 'right'}
+          data-reveal-delay={index * 120}
+        >
+          <span class="text-5xl font-extrabold text-white/10">{step.number}</span>
+          <div class="-mt-8 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent">
+            <Icon name={step.icon} class="h-6 w-6" />
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-white">{step.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
